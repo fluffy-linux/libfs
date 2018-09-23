@@ -78,7 +78,6 @@ FSQueryXExtents8(
     fsQueryXExtents8Reply reply;
     FSXCharInfo *ext;
     fsXCharInfo local_exts;
-    int         i;
 
     GetReq(QueryXExtents8, req);
     req->fid = fid;
@@ -102,7 +101,7 @@ FSQueryXExtents8(
     *extents = ext;
     if (!ext)
 	return FSBadAlloc;
-    for (i = 0; i < reply.num_extents; i++) {
+    for (CARD32 i = 0; i < reply.num_extents; i++) {
 	_FSReadPad(svr, (char *) &local_exts, SIZEOF(fsXCharInfo));
 	_FS_convert_char_info(&local_exts, &ext[i]);
     }
@@ -124,7 +123,6 @@ FSQueryXExtents16(
     fsQueryXExtents16Reply reply;
     FSXCharInfo *ext;
     fsXCharInfo local_exts;
-    int         i;
 
     GetReq(QueryXExtents16, req);
     req->fid = fid;
@@ -138,7 +136,7 @@ FSQueryXExtents16(
 	swapped_str = FSmalloc(SIZEOF(fsChar2b_version1) * str_len);
 	if (!swapped_str)
 	    return FSBadAlloc;
-	for (i = 0; i < str_len; i++) {
+	for (unsigned long i = 0; i < str_len; i++) {
 	    swapped_str[i].low = str[i].low;
 	    swapped_str[i].high = str[i].high;
 	}
@@ -162,7 +160,7 @@ FSQueryXExtents16(
     *extents = ext;
     if (!ext)
 	return FSBadAlloc;
-    for (i = 0; i < reply.num_extents; i++) {
+    for (CARD32 i = 0; i < reply.num_extents; i++) {
 	_FSReadPad(svr, (char *) &local_exts, SIZEOF(fsXCharInfo));
 	_FS_convert_char_info(&local_exts, &ext[i]);
     }
