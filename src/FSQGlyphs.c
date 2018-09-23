@@ -71,7 +71,6 @@ FSQueryXBitmaps8(
     fsOffset32 local_offs;
     unsigned char *gd;
     int         left;
-    int		i;
 
     GetReq(QueryXBitmaps8, req);
     req->fid = fid;
@@ -110,7 +109,7 @@ FSQueryXBitmaps8(
 	FSfree(offs);
 	return FSBadAlloc;
     }
-    for (i=0; i<reply.num_chars; i++)
+    for (CARD32 i = 0; i < reply.num_chars; i++)
     {
 	_FSReadPad(svr, (char *) &local_offs, (SIZEOF(fsOffset32)));
 	offs->position = local_offs.position;
@@ -140,7 +139,6 @@ FSQueryXBitmaps16(
     fsOffset32 local_offs;
     unsigned char *gd;
     int         left;
-    int		i;
 
     GetReq(QueryXBitmaps16, req);
     req->fid = fid;
@@ -157,7 +155,7 @@ FSQueryXBitmaps16(
 	swapped_str = FSmalloc(SIZEOF(fsChar2b_version1) * str_len);
 	if (!swapped_str)
 	    return FSBadAlloc;
-	for (i = 0; i < str_len; i++) {
+	for (unsigned long i = 0; i < str_len; i++) {
 	    swapped_str[i].low = str[i].low;
 	    swapped_str[i].high = str[i].high;
 	}
@@ -195,7 +193,7 @@ FSQueryXBitmaps16(
 	FSfree(offs);
 	return FSBadAlloc;
     }
-    for (i=0; i<reply.num_chars; i++)
+    for (CARD32 i = 0; i < reply.num_chars; i++)
     {
 	_FSReadPad(svr, (char *) &local_offs, (SIZEOF(fsOffset32)));
 	offs->position = local_offs.position;
