@@ -65,8 +65,7 @@ FSListFontsWithXInfo(
     unsigned char	***prop_data)
 {
     long        nbytes;
-    int         i,
-                j;
+    int         i;
     size_t      size = 0;
     FSXFontInfoHeader **fhdr = (FSXFontInfoHeader **) NULL;
     FSPropInfo **pi = (FSPropInfo **) NULL;
@@ -179,7 +178,7 @@ FSListFontsWithXInfo(
 	if (!pd[i])
 	    goto cleanpo;
 	/* get offsets */
-	for (j=0; j<pi[i]->num_offsets; j++)
+	for (unsigned int j = 0; j < pi[i]->num_offsets; j++)
 	{
 	    _FSReadPad(svr, (char *) &local_po, SIZEOF(fsPropOffset));
 	    po[i][j].name.position = local_po.name.position;
@@ -230,7 +229,7 @@ cleanfhdr:
     FSfree(fhdr[i]);
 /* Error cleanup for all previously filled in items in the arrays */
 badmem:
-    for (j = (i - 1); j >= 0; j--) {
+    for (int j = (i - 1); j >= 0; j--) {
 	FSfree(pi[j]);
 	FSfree(po[j]);
 	FSfree(pd[j]);
