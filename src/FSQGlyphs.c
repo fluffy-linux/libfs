@@ -72,12 +72,15 @@ FSQueryXBitmaps8(
     unsigned char *gd;
     int         left;
 
+    if (str_len > (FSMaxRequestBytes(svr) - SIZEOF(fsQueryXBitmaps8Req)))
+        return FSBadLength;
+
     GetReq(QueryXBitmaps8, req);
     req->fid = fid;
-    req->range = range_type;
+    req->range = (BOOL) range_type;
     req->format = format;
-    req->num_ranges = str_len;
-    req->length += (str_len + 3) >> 2;
+    req->num_ranges = (CARD32) str_len;
+    req->length += (CARD16) ((str_len + 3) >> 2);
     _FSSend(svr, (char *) str, str_len);
 
     /* get back the info */
@@ -140,12 +143,17 @@ FSQueryXBitmaps16(
     unsigned char *gd;
     int         left;
 
+    /* Relies on fsChar2b & fsChar2b_version1 being the same size */
+    if (str_len > ((FSMaxRequestBytes(svr) - SIZEOF(fsQueryXBitmaps16Req))
+                    / SIZEOF(fsChar2b)))
+        return FSBadLength;
+
     GetReq(QueryXBitmaps16, req);
     req->fid = fid;
-    req->range = range_type;
+    req->range = (BOOL) range_type;
     req->format = format;
-    req->num_ranges = str_len;
-    req->length += ((str_len * SIZEOF(fsChar2b)) + 3) >> 2;
+    req->num_ranges = (CARD32) str_len;
+    req->length += (CARD16) (((str_len * SIZEOF(fsChar2b)) + 3) >> 2);
     if (FSProtocolVersion(svr) == 1)
     {
 	fsChar2b_version1 *swapped_str;

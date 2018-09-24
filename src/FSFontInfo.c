@@ -64,7 +64,6 @@ FSListFontsWithXInfo(
     FSPropOffset	***offsets,
     unsigned char	***prop_data)
 {
-    long        nbytes;
     int         i;
     size_t      size = 0;
     FSXFontInfoHeader **fhdr = (FSXFontInfoHeader **) NULL;
@@ -80,10 +79,24 @@ FSListFontsWithXInfo(
     Bool eat_data = True;
 
     GetReq(ListFontsWithXInfo, req);
-    req->maxNames = maxNames;
-    nbytes = req->nbytes = pattern ? strlen(pattern) : 0;
-    req->length += (nbytes + 3) >> 2;
-    _FSSend(svr, pattern, nbytes);
+    req->maxNames = (CARD32) maxNames;
+    req->nbytes = 0;
+    if (pattern != NULL) {
+        size_t nbytes;
+
+#ifdef HAVE_STRNLEN
+        nbytes = strnlen(pattern, FSMaxRequestBytes(svr));
+#else
+        nbytes = strlen(pattern);
+#endif
+
+        if (nbytes <= (FSMaxRequestBytes(svr) -
+                       SIZEOF(fsListFontsWithXInfoReq))) {
+            req->nbytes = (CARD16) nbytes;
+            req->length += (CARD16) ((nbytes + 3) >> 2);
+            _FSSend(svr, pattern, (long) nbytes);
+        }
+    }
 
     for (i = 0;; i++) {
 	if (FSProtocolVersion(svr) > 1)
@@ -196,6 +209,8 @@ FSListFontsWithXInfo(
 
 	if (FSProtocolVersion(svr) != 1)
 	{
+	    unsigned long	nbytes;
+
 	    /* get the name */
 	    _FSRead(svr, flist[i], (long) reply.nameLength);
 	    flist[i][reply.nameLength] = '\0';

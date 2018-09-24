@@ -79,11 +79,14 @@ FSQueryXExtents8(
     FSXCharInfo *ext;
     fsXCharInfo local_exts;
 
+    if (str_len > (FSMaxRequestBytes(svr) - SIZEOF(fsQueryXExtents8Req)))
+        return FSBadLength;
+
     GetReq(QueryXExtents8, req);
     req->fid = fid;
-    req->range = range_type;
-    req->num_ranges = str_len;
-    req->length += (str_len + 3) >> 2;
+    req->range = (BOOL) range_type;
+    req->num_ranges = (CARD32) str_len;
+    req->length += (CARD16) ((str_len + 3) >> 2);
     _FSSend(svr, (char *) str, str_len);
 
     /* get back the info */
@@ -124,11 +127,16 @@ FSQueryXExtents16(
     FSXCharInfo *ext;
     fsXCharInfo local_exts;
 
+    /* Relies on fsChar2b & fsChar2b_version1 being the same size */
+    if (str_len > ((FSMaxRequestBytes(svr) - SIZEOF(fsQueryXExtents16Req))
+                    / SIZEOF(fsChar2b)))
+        return FSBadLength;
+
     GetReq(QueryXExtents16, req);
     req->fid = fid;
-    req->range = range_type;
-    req->num_ranges = str_len;
-    req->length += ((str_len * SIZEOF(fsChar2b)) + 3) >> 2;
+    req->range = (BOOL) range_type;
+    req->num_ranges = (CARD32) str_len;
+    req->length += (CARD16) (((str_len * SIZEOF(fsChar2b)) + 3) >> 2);
     if (FSProtocolVersion(svr) == 1)
     {
 	fsChar2b_version1 *swapped_str;
