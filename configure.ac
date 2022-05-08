@@ -53,6 +53,7 @@ XTRANS_CONNECTION_FLAGS
 
 # Checks for library functions.
 AC_CHECK_FUNCS([strlcpy strnlen])
+AC_REPLACE_FUNCS([reallocarray])
 
 # Allow checking code with lint, sparse, etc.
 XORG_WITH_LINT
