@@ -98,7 +98,7 @@ FSQueryXBitmaps8(
     if (!offs)
 	return FSBadAlloc;
 #if (SIZE_MAX >> 2) <= UINT_MAX
-    /* XXX This thest is incomplete */
+    /* XXX This test is incomplete */
     if (reply.length > (SIZE_MAX >> 2)) {
 	FSfree(offs);
 	return FSBadAlloc;

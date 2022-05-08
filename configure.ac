@@ -45,7 +45,7 @@ XORG_MACROS_VERSION(1.8)
 XORG_DEFAULT_OPTIONS
 XORG_CHECK_MALLOC_ZERO
 
-# Obtain compiler/linker options for depedencies
+# Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(FS, xproto >= 7.0.17 fontsproto xtrans)
 
 # Find needed libraries for TCP sockets (pre-pended in $LIBS)
