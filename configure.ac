@@ -21,7 +21,7 @@
 #
 
 # Initialize Autoconf
-AC_PREREQ([2.60])
+AC_PREREQ([2.70])
 AC_INIT([libFS], [1.0.9],
         [https://gitlab.freedesktop.org/xorg/lib/libfs/-/issues], [libFS])
 AC_CONFIG_SRCDIR([Makefile.am])
