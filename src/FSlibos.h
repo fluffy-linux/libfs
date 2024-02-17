@@ -95,15 +95,11 @@ in this Software without prior written authorization from The Open Group.
 #      ifdef NOFILE
 #       define OPEN_MAX NOFILE
 #      else
-#       if !defined(__QNX__)
-#        ifdef __GNU__
-#         define OPEN_MAX (sysconf(_SC_OPEN_MAX))
-#        else /* !__GNU__ */
-#         define OPEN_MAX NOFILES_MAX
-#        endif /* __GNU__ */
-#       else /* !__QNX__ */
-#        define OPEN_MAX 256
-#       endif /* __QNX__ */
+#       ifdef __GNU__
+#        define OPEN_MAX (sysconf(_SC_OPEN_MAX))
+#       else /* !__GNU__ */
+#        define OPEN_MAX NOFILES_MAX
+#       endif /* __GNU__ */
 #      endif
 #     endif
 #    endif
