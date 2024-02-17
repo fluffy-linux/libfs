@@ -108,12 +108,6 @@ in this Software without prior written authorization from The Open Group.
 
 # endif /* FS_OPEN_MAX */
 
-/* Utek leaves kernel macros around in include files (bleah) */
-
-# ifdef dirty
-#  undef dirty
-# endif
-
 # define NMSKBITS 32
 # define MSKCNT ((FS_OPEN_MAX + NMSKBITS - 1) / NMSKBITS)
 
