@@ -243,9 +243,6 @@ _FSRead(
     register long	 size)
 {
     register long bytes_read;
-#if defined(SVR4) && defined(i386)
-    int	num_failed_reads = 0;
-#endif
 
     if (size == 0)
 	return;
@@ -261,19 +258,9 @@ _FSRead(
 	if (bytes_read > 0) {
 	    size -= bytes_read;
 	    data += bytes_read;
-#if defined(SVR4) && defined(i386)
-	    num_failed_reads = 0;
-#endif
 	}
 	else if (ETEST()) {
 	    _FSWaitForReadable(svr);
-#if defined(SVR4) && defined(i386)
-	    num_failed_reads++;
-	    if (num_failed_reads > 1) {
-		ESET(EPIPE);
-		(*_FSIOErrorFunction) (svr);
-	    }
-#endif
 	    ESET(0);
 	}
 #ifdef SUNSYSV
@@ -290,10 +277,6 @@ _FSRead(
 	    /* If it's a system call interrupt, it's not an error. */
 	    if (!ECHECK(EINTR))
 		(*_FSIOErrorFunction) (svr);
-#if defined(SVR4) && defined(i386)
-	    else
-		num_failed_reads = 0;
-#endif
 	}
     }
 }
