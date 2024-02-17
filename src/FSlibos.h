@@ -59,7 +59,7 @@ in this Software without prior written authorization from The Open Group.
 
 #ifndef WIN32
 
-# if defined(__SCO__) || defined(__UNIXWARE__)
+# ifdef HAVE_STDINT_H
 #  include <stdint.h>	/* For SIZE_MAX */
 # endif
 
