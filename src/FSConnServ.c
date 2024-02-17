@@ -58,11 +58,7 @@ in this Software without prior written authorization from The Open Group.
 #ifdef WIN32
 #define ECHECK(err) (WSAGetLastError() == err)
 #else
-#ifdef ISC
-#define ECHECK(err) ((errno == err) || errno == EAGAIN || errno == EWOULDBLOCK)
-#else
 #define ECHECK(err) (errno == err)
-#endif
 #endif
 
 /*
