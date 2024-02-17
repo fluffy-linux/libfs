@@ -89,18 +89,14 @@ in this Software without prior written authorization from The Open Group.
 #   else
 #    include <sys/param.h>
 #    ifndef OPEN_MAX
-#     ifdef __OSF1__
-#      define OPEN_MAX 256
+#     ifdef NOFILE
+#      define OPEN_MAX NOFILE
 #     else
-#      ifdef NOFILE
-#       define OPEN_MAX NOFILE
-#      else
-#       ifdef __GNU__
-#        define OPEN_MAX (sysconf(_SC_OPEN_MAX))
-#       else /* !__GNU__ */
-#        define OPEN_MAX NOFILES_MAX
-#       endif /* __GNU__ */
-#      endif
+#      ifdef __GNU__
+#       define OPEN_MAX (sysconf(_SC_OPEN_MAX))
+#      else /* !__GNU__ */
+#       define OPEN_MAX NOFILES_MAX
+#      endif /* __GNU__ */
 #     endif
 #    endif
 #   endif
