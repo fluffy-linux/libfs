@@ -151,11 +151,6 @@ _FSFlush(register FSServer *svr)
 	    bufindex += write_stat;
 	} else if (ETEST()) {
 	    _FSWaitForWritable(svr);
-#ifdef SUNSYSV
-	} else if (ECHECK(0)) {
-	    _FSWaitForWritable(svr);
-#endif
-
 #ifdef EMSGSIZE
 	} else if (ECHECK(EMSGSIZE)) {
 	    if (todo > 1)
@@ -259,12 +254,6 @@ _FSRead(
 	    _FSWaitForReadable(svr);
 	    ESET(0);
 	}
-#ifdef SUNSYSV
-	else if (ECHECK(0)) {
-	    _FSWaitForReadable(svr);
-	}
-#endif
-
 	else if (bytes_read == 0) {
 	    /* Read failed because of end of file! */
 	    ESET(EPIPE);
@@ -326,12 +315,6 @@ _FSReadPad(
 	    _FSWaitForReadable(svr);
 	    ESET(0);
 	}
-#ifdef SUNSYSV
-	else if (ECHECK(0)) {
-	    _FSWaitForReadable(svr);
-	}
-#endif
-
 	else if (bytes_read == 0) {
 	    /* Read failed because of end of file! */
 	    ESET(EPIPE);
@@ -417,11 +400,6 @@ _FSSend(
 	    todo = total;
 	} else if (ETEST()) {
 		_FSWaitForWritable(svr);
-#ifdef SUNSYSV
-	} else if (ECHECK(0)) {
-	    _FSWaitForWritable(svr);
-#endif
-
 #ifdef EMSGSIZE
 	} else if (ECHECK(EMSGSIZE)) {
 	    if (todo > 1)
