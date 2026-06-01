@@ -218,11 +218,7 @@ FSOpenServer(const char *server)
     svr->release = conn.release_number;
     svr->max_request_size = conn.max_request_len;
 
-    svr->event_vec[FS_Error] = _FSUnknownWireEvent;
-    svr->event_vec[FS_Reply] = _FSUnknownWireEvent;
-    svr->wire_vec[FS_Error] = _FSUnknownNativeEvent;
-    svr->wire_vec[FS_Reply] = _FSUnknownNativeEvent;
-    for (i = FSLASTEvent; i < 128; i++) {
+    for (i = 0; i < 132; i++) {
 	svr->event_vec[i] = _FSUnknownWireEvent;
 	svr->wire_vec[i] = _FSUnknownNativeEvent;
     }
